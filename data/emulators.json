@@ -1,0 +1,214 @@
+{
+  "emulators": [
+    {
+      "id": "retroarch",
+      "name": "RetroArch",
+      "description": "Émulateur tout-en-un avec une interface unifiée. Supporte pratiquement toutes les consoles rétro grâce à son système de cores.",
+      "systems": ["NES", "SNES", "Mega Drive", "Game Boy", "GBA", "N64", "PS1", "Arcade"],
+      "platforms": {
+        "windows": "https://buildbot.libretro.com/stable/1.17.0/windows/x86_64/RetroArch.7z",
+        "mac": "https://buildbot.libretro.com/stable/1.17.0/apple/osx/universal/RetroArch.dmg",
+        "linux": "https://buildbot.libretro.com/stable/1.17.0/linux/x86_64/RetroArch.AppImage"
+      },
+      "website": "https://www.retroarch.com/",
+      "icon": "🎮",
+      "recommended": true
+    },
+    {
+      "id": "mesen",
+      "name": "Mesen",
+      "description": "Émulateur NES/Famicom de haute précision avec des fonctionnalités avancées de debug.",
+      "systems": ["NES"],
+      "platforms": {
+        "windows": "https://github.com/SourMesen/Mesen2/releases/latest/download/Mesen.Windows.x64.zip",
+        "linux": "https://github.com/SourMesen/Mesen2/releases/latest/download/Mesen.Linux.x64.AppImage"
+      },
+      "website": "https://www.mesen.ca/",
+      "icon": "🔴",
+      "recommended": false
+    },
+    {
+      "id": "bsnes",
+      "name": "bsnes",
+      "description": "Émulateur SNES ultra-précis. Parfait pour une expérience authentique.",
+      "systems": ["SNES"],
+      "platforms": {
+        "windows": "https://github.com/bsnes-emu/bsnes/releases/latest/download/bsnes-windows.zip",
+        "mac": "https://github.com/bsnes-emu/bsnes/releases/latest/download/bsnes-macos.zip",
+        "linux": "https://github.com/bsnes-emu/bsnes/releases/latest/download/bsnes-linux.zip"
+      },
+      "website": "https://bsnes.org/",
+      "icon": "🟣",
+      "recommended": false
+    },
+    {
+      "id": "snes9x",
+      "name": "Snes9x",
+      "description": "Émulateur SNES léger et compatible. Idéal pour les machines moins puissantes.",
+      "systems": ["SNES"],
+      "platforms": {
+        "windows": "https://github.com/snes9xgit/snes9x/releases/latest/download/snes9x-1.62.3-win32-x64.zip",
+        "mac": "https://github.com/snes9xgit/snes9x/releases/latest/download/Snes9x.app.zip"
+      },
+      "website": "https://www.snes9x.com/",
+      "icon": "🟣",
+      "recommended": true
+    },
+    {
+      "id": "blastem",
+      "name": "BlastEm",
+      "description": "Émulateur Mega Drive/Genesis précis et rapide.",
+      "systems": ["Mega Drive"],
+      "platforms": {
+        "windows": "https://www.retrodev.com/blastem/blastem-win64-0.6.2.zip",
+        "mac": "https://www.retrodev.com/blastem/blastem-osx-0.6.2.zip",
+        "linux": "https://www.retrodev.com/blastem/blastem-linux-0.6.2.tar.gz"
+      },
+      "website": "https://www.retrodev.com/blastem/",
+      "icon": "⚫",
+      "recommended": true
+    },
+    {
+      "id": "duckstation",
+      "name": "DuckStation",
+      "description": "Le meilleur émulateur PS1 actuel. Upscaling, correction de textures, compatibilité excellente.",
+      "systems": ["PS1"],
+      "platforms": {
+        "windows": "https://github.com/stenzek/duckstation/releases/latest/download/duckstation-windows-x64-release.zip",
+        "mac": "https://github.com/stenzek/duckstation/releases/latest/download/duckstation-mac-release.zip",
+        "linux": "https://github.com/stenzek/duckstation/releases/latest/download/DuckStation-x64.AppImage"
+      },
+      "website": "https://www.duckstation.org/",
+      "icon": "🦆",
+      "recommended": true
+    },
+    {
+      "id": "mednafen",
+      "name": "Mednafen",
+      "description": "Émulateur multi-systèmes en ligne de commande, réputé pour sa précision PS1.",
+      "systems": ["PS1", "SNES", "NES", "Game Boy", "GBA"],
+      "platforms": {
+        "windows": "https://mednafen.github.io/releases/files/mednafen-1.31.0-win64.zip",
+        "linux": "https://mednafen.github.io/releases/files/mednafen-1.31.0.tar.xz"
+      },
+      "website": "https://mednafen.github.io/",
+      "icon": "🔷",
+      "recommended": false
+    },
+    {
+      "id": "project64",
+      "name": "Project64",
+      "description": "Émulateur N64 populaire pour Windows avec une grande compatibilité.",
+      "systems": ["N64"],
+      "platforms": {
+        "windows": "https://www.pj64-emu.com/file/project64-3-0-1-5664-f83bee9/"
+      },
+      "website": "https://www.pj64-emu.com/",
+      "icon": "🟢",
+      "recommended": true
+    },
+    {
+      "id": "mupen64plus",
+      "name": "Mupen64Plus",
+      "description": "Émulateur N64 open-source multi-plateforme avec plugins.",
+      "systems": ["N64"],
+      "platforms": {
+        "windows": "https://github.com/mupen64plus/mupen64plus-core/releases/latest",
+        "mac": "https://github.com/mupen64plus/mupen64plus-core/releases/latest",
+        "linux": "https://github.com/mupen64plus/mupen64plus-core/releases/latest"
+      },
+      "website": "https://mupen64plus.org/",
+      "icon": "🟢",
+      "recommended": false
+    },
+    {
+      "id": "simple64",
+      "name": "simple64",
+      "description": "Fork moderne de Mupen64Plus avec une interface graphique améliorée.",
+      "systems": ["N64"],
+      "platforms": {
+        "windows": "https://github.com/simple64/simple64/releases/latest/download/simple64-win64.zip",
+        "linux": "https://github.com/simple64/simple64/releases/latest/download/simple64-linux64.AppImage"
+      },
+      "website": "https://simple64.github.io/",
+      "icon": "🟢",
+      "recommended": false
+    },
+    {
+      "id": "mgba",
+      "name": "mGBA",
+      "description": "Émulateur Game Boy Advance de référence. Rapide, précis et plein de fonctionnalités.",
+      "systems": ["GBA", "Game Boy"],
+      "platforms": {
+        "windows": "https://github.com/mgba-emu/mgba/releases/latest/download/mGBA-0.10.3-win64.7z",
+        "mac": "https://github.com/mgba-emu/mgba/releases/latest/download/mGBA-0.10.3-macos.dmg",
+        "linux": "https://github.com/mgba-emu/mgba/releases/latest/download/mGBA-0.10.3-ubuntu64.tar.xz"
+      },
+      "website": "https://mgba.io/",
+      "icon": "💜",
+      "recommended": true
+    },
+    {
+      "id": "visualboyadvance",
+      "name": "VisualBoyAdvance-M",
+      "description": "Fork maintenu de VBA. Bon émulateur GBA avec support netplay.",
+      "systems": ["GBA", "Game Boy"],
+      "platforms": {
+        "windows": "https://github.com/visualboyadvance-m/visualboyadvance-m/releases/latest/download/visualboyadvance-m-Win-x86_64.zip",
+        "mac": "https://github.com/visualboyadvance-m/visualboyadvance-m/releases/latest/download/visualboyadvance-m-Mac.zip"
+      },
+      "website": "https://vba-m.com/",
+      "icon": "💜",
+      "recommended": false
+    },
+    {
+      "id": "sameboy",
+      "name": "SameBoy",
+      "description": "Émulateur Game Boy/Color ultra-précis avec excellente émulation audio.",
+      "systems": ["Game Boy"],
+      "platforms": {
+        "windows": "https://github.com/LIJI32/SameBoy/releases/latest/download/sameboy_winsdl_v0.16.2.zip",
+        "mac": "https://github.com/LIJI32/SameBoy/releases/latest/download/sameboy_cocoa_v0.16.2.zip"
+      },
+      "website": "https://sameboy.github.io/",
+      "icon": "🟡",
+      "recommended": true
+    },
+    {
+      "id": "gambatte",
+      "name": "Gambatte",
+      "description": "Émulateur Game Boy/Color précis, souvent utilisé dans les speedruns.",
+      "systems": ["Game Boy"],
+      "platforms": {
+        "windows": "https://github.com/sinamas/gambatte/releases"
+      },
+      "website": "https://github.com/sinamas/gambatte",
+      "icon": "🟡",
+      "recommended": false
+    },
+    {
+      "id": "mame",
+      "name": "MAME",
+      "description": "Multiple Arcade Machine Emulator. Émule des milliers de bornes d'arcade.",
+      "systems": ["Arcade"],
+      "platforms": {
+        "windows": "https://github.com/mamedev/mame/releases/latest/download/mame0263b_64bit.exe",
+        "mac": "https://sdlmame.lngn.net/",
+        "linux": "https://github.com/mamedev/mame/releases/latest"
+      },
+      "website": "https://www.mamedev.org/",
+      "icon": "🕹️",
+      "recommended": true
+    }
+  ],
+  "systemMapping": {
+    "NES": ["retroarch", "mesen"],
+    "SNES": ["snes9x", "bsnes", "retroarch"],
+    "Mega Drive": ["blastem", "retroarch"],
+    "PS1": ["duckstation", "mednafen", "retroarch"],
+    "N64": ["project64", "simple64", "mupen64plus", "retroarch"],
+    "GBA": ["mgba", "visualboyadvance", "retroarch"],
+    "Game Boy": ["sameboy", "mgba", "gambatte", "retroarch"],
+    "Arcade": ["mame", "retroarch"]
+  }
+}

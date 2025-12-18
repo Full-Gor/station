@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RetroStation - Votre Bibliothèque de Jeux Rétro</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <span class="logo-icon">🎮</span>
+                <span class="logo-text">Retro<span class="logo-highlight">Station</span></span>
+            </div>
+        </div>
+        <nav class="nav-tabs">
+            <button class="nav-tab active" data-tab="library">
+                <span class="tab-icon">📚</span>
+                <span class="tab-text">Bibliothèque</span>
+            </button>
+            <button class="nav-tab" data-tab="favorites">
+                <span class="tab-icon">⭐</span>
+                <span class="tab-text">Favoris</span>
+            </button>
+            <button class="nav-tab" data-tab="recent">
+                <span class="tab-icon">🕐</span>
+                <span class="tab-text">Récents</span>
+            </button>
+        </nav>
+        <div class="header-right">
+            <div class="search-container">
+                <input type="text" id="searchInput" class="search-input" placeholder="Rechercher un jeu...">
+                <span class="search-icon">🔍</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Filters Bar -->
+    <div class="filters-bar">
+        <div class="filters-container">
+            <div class="filter-group">
+                <label class="filter-label">Console</label>
+                <div class="system-filters" id="systemFilters">
+                    <button class="system-btn active" data-system="all">Toutes</button>
+                </div>
+            </div>
+            <div class="filter-group">
+                <label class="filter-label">Trier par</label>
+                <select id="sortSelect" class="sort-select">
+                    <option value="title">Titre A-Z</option>
+                    <option value="title-desc">Titre Z-A</option>
+                    <option value="year">Année (ancien)</option>
+                    <option value="year-desc">Année (récent)</option>
+                    <option value="rating">Note</option>
+                    <option value="system">Console</option>
+                </select>
+            </div>
+            <div class="games-count">
+                <span id="gamesCount">0</span> jeux
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Games Grid -->
+        <div class="games-grid" id="gamesGrid">
+            <!-- Games will be loaded here -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState" style="display: none;">
+            <div class="empty-icon">🎮</div>
+            <h2>Aucun jeu trouvé</h2>
+            <p>Essayez de modifier vos filtres ou votre recherche</p>
+        </div>
+
+        <!-- Loading State -->
+        <div class="loading-state" id="loadingState">
+            <div class="loader"></div>
+            <p>Chargement de la bibliothèque...</p>
+        </div>
+    </main>
+
+    <!-- Game Detail Modal -->
+    <div class="modal-overlay" id="gameModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">✕</button>
+            <div class="modal-body">
+                <div class="modal-cover">
+                    <img id="modalCover" src="" alt="">
+                    <button class="favorite-btn" id="modalFavorite" title="Ajouter aux favoris">
+                        <span class="star-icon">☆</span>
+                    </button>
+                </div>
+                <div class="modal-info">
+                    <div class="modal-header">
+                        <span class="modal-system" id="modalSystem"></span>
+                        <span class="modal-year" id="modalYear"></span>
+                    </div>
+                    <h2 class="modal-title" id="modalTitle"></h2>
+                    <div class="modal-meta">
+                        <span class="modal-genre" id="modalGenre"></span>
+                        <span class="modal-players" id="modalPlayers"></span>
+                        <span class="modal-rating" id="modalRating"></span>
+                    </div>
+                    <p class="modal-description" id="modalDescription"></p>
+                    <div class="modal-actions">
+                        <button class="action-btn primary" id="playBrowserBtn">
+                            <span class="btn-icon">▶</span>
+                            <span class="btn-text">Jouer dans le navigateur</span>
+                        </button>
+                        <button class="action-btn secondary" id="downloadRomBtn">
+                            <span class="btn-icon">⬇</span>
+                            <span class="btn-text">Télécharger la ROM</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Emulator Player Modal -->
+    <div class="emulator-overlay" id="emulatorModal">
+        <div class="emulator-container">
+            <div class="emulator-header">
+                <h3 id="emulatorTitle">Chargement...</h3>
+                <div class="emulator-controls">
+                    <button class="emu-btn" id="fullscreenBtn" title="Plein écran">⛶</button>
+                    <button class="emu-btn" id="saveStateBtn" title="Sauvegarder">💾</button>
+                    <button class="emu-btn" id="loadStateBtn" title="Charger">📂</button>
+                    <button class="emu-btn close" id="closeEmulatorBtn" title="Fermer">✕</button>
+                </div>
+            </div>
+            <div class="emulator-frame" id="emulatorFrame">
+                <div id="emulatorGame"></div>
+            </div>
+            <div class="emulator-info">
+                <p>🎮 Manette détectée : <span id="gamepadStatus">Non</span></p>
+                <p>💾 Sauvegarde automatique activée</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Emulator Download Popup -->
+    <div class="popup-overlay" id="emulatorPopup">
+        <div class="popup-content">
+            <div class="popup-header">
+                <h3>🎮 Télécharger un émulateur ?</h3>
+            </div>
+            <div class="popup-body">
+                <p>Pour jouer à ce jeu <strong id="popupSystem"></strong> sur votre ordinateur, vous aurez besoin d'un émulateur.</p>
+                <div class="emulator-list" id="emulatorList">
+                    <!-- Emulators will be loaded here -->
+                </div>
+            </div>
+            <div class="popup-footer">
+                <label class="checkbox-container">
+                    <input type="checkbox" id="dontShowAgain">
+                    <span class="checkmark"></span>
+                    <span class="checkbox-label">Ne plus afficher ce message</span>
+                </label>
+                <div class="popup-actions">
+                    <button class="popup-btn secondary" id="popupSkip">Plus tard</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- EmulatorJS Script -->
+    <script src="https://www.emulatorjs.com/emulator.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
